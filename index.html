@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Revisa tu código con IA: 9 fallas, sus pruebas y el pedido listo</title>
+<meta name="description" content="Prueba tu página, marca qué falló y copia un pedido para tu IA. Cada orden explicada pieza por pieza, con una práctica para hacer sin riesgo. Gratis y sin cuenta.">
+<link rel="canonical" href="https://bitabitseguro.github.io/revisa-tu-codigo/"><link rel="icon" href="img/bit.png"><meta name="theme-color" content="#1b2145">
+<meta property="og:title" content="Revisa tu código con IA"><meta property="og:description" content="Nueve fallas, cómo probarlas, cómo arreglarlas y el pedido para tu IA."><meta property="og:image" content="https://bitabitseguro.github.io/revisa-tu-codigo/img/portada.jpg"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--teal:#12665f;--noche:#1b2145;--papel:#fff6df;--tinta:#1d1a27;--ambar:#ffc23d;--rojo:#a8231a;--verde:#17633a}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;font:1.125rem/1.6 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;color:var(--tinta);background:var(--papel)}
+h1,h2,h3,h4{font-weight:900;line-height:1.16;text-wrap:balance;margin:0}h4{margin:22px 0 6px;font-size:1.1rem}img{display:block;max-width:100%;height:auto}a{color:#0d5a54}
+.ancho{max-width:1120px;margin:auto;padding:0 20px}.salto{position:absolute;left:-999px}.salto:focus{left:12px;top:12px;background:#fff;padding:10px;z-index:9}
+header,footer{background:var(--noche);color:#fff}header .ancho{display:grid;gap:28px;align-items:center;padding:44px 20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+h1{font-size:clamp(2.1rem,5vw,3.3rem)}header p{font-size:1.25rem;margin:16px 0 24px}header img{border-radius:18px;border:6px solid var(--papel)}
+.boton{display:inline-block;border:0;border-radius:12px;background:var(--ambar);color:var(--tinta);font:inherit;font-weight:900;padding:12px 20px;text-decoration:none;cursor:pointer;margin:0 8px 8px 0}.boton:hover{background:#ffd675}.boton.chico{font-size:.95rem;padding:7px 14px;margin:0}
+:focus-visible{outline:4px solid #c2410c;outline-offset:3px}header :focus-visible,.osc :focus-visible,nav :focus-visible{outline-color:#fff}
+nav{position:sticky;top:0;z-index:5;background:var(--teal)}nav .ancho{display:flex;gap:6px 18px;align-items:center;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}nav a{color:#fff;font-weight:700;text-decoration:none;padding:4px 0}nav a:hover{text-decoration:underline}
+.sis{margin-left:auto;display:flex;gap:6px;align-items:center;font-size:.95rem;color:#fff}.pasta{border:2px solid currentColor;border-radius:999px;background:transparent;color:inherit;font:inherit;font-weight:800;padding:4px 12px;cursor:pointer}.pasta[aria-pressed=true]{background:var(--ambar);color:var(--tinta);border-color:var(--ambar)}
+section{padding:50px 0}h2{font-size:clamp(1.7rem,4vw,2.5rem)}section .ancho>p{max-width:68ch}.osc{background:var(--teal);color:#fff}.osc a{color:#ffe08a}
+.tres,.dos{display:grid;gap:20px;margin-top:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}.dos{grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:28px}.dos>*{min-width:0}
+.ruta{background:#fff;border-radius:16px;padding:20px;border:2px solid #e3d5b0;text-decoration:none;color:inherit;display:block}.ruta:hover{border-color:var(--teal)}.ruta b{display:block;font-size:1.2rem;color:#0d5a54}
+details{background:#fff;border:2px solid #e3d5b0;border-radius:16px;margin:14px 0}summary{cursor:pointer;padding:16px 18px;font-weight:900;font-size:1.2rem;display:flex;gap:12px;align-items:center}summary::-webkit-details-marker{display:none}summary::before{content:"+";font-size:1.5rem;line-height:1;width:1ch;color:var(--teal)}details[open]>summary::before{content:"–"}
+.num{background:var(--noche);color:#fff;border-radius:10px;min-width:38px;text-align:center;padding:2px 9px}.eti{font-size:.85rem;font-weight:700;border-radius:999px;padding:3px 11px;background:#e8e2f6;color:#3c2478}.eti.fallo{background:#ffd9d2;color:#7d160e}.eti.paso{background:#cdf0da;color:#0f4a29}.eti:empty{display:none}
+.cuerpo{padding:0 18px 20px;overflow-wrap:anywhere}.estado{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0;background:#f3ecd8;border-radius:12px;padding:12px 14px}.estado span{font-weight:800}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#0f1330;color:#eef3ff;padding:16px;border-radius:12px;font:.95rem/1.5 Consolas,"Cascadia Mono",Menlo,monospace;margin:8px 0}code{font-family:Consolas,"Cascadia Mono",Menlo,monospace;font-size:.95em;background:#efe6cc;padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
+.mala{border-left:10px solid #ff6a55}.buena{border-left:10px solid #3fd07f}.pedido{max-height:560px;overflow:auto}
+dl{margin:8px 0;display:grid;gap:8px 16px;grid-template-columns:minmax(130px,max-content) 1fr}dt{max-width:300px}dd{margin:0}@media(max-width:640px){dl{grid-template-columns:1fr;gap:2px}dd{margin-bottom:10px}.sis{margin-left:0}nav{position:static}}
+.res{margin:6px 0}.res b{padding:1px 8px;border-radius:6px}.res .r{background:#ffd9d2;color:#7d160e}.res .v{background:#cdf0da;color:#0f4a29}
+label{font-weight:800;display:block;margin:0 0 14px}small{display:block;font-weight:400}input,textarea,select{display:block;width:100%;font:inherit;font-weight:400;padding:10px 12px;border:2px solid #7e9a96;border-radius:11px;background:#fff;color:var(--tinta);margin-top:4px}textarea{min-height:3.6em;resize:vertical}
+.ojo{background:#ffe9b0;color:#3a2400;border-radius:12px;padding:14px 18px;max-width:none!important}ol li,ul li{margin:7px 0}table{border-collapse:collapse;width:100%;background:#fff}th,td{text-align:left;padding:9px 12px;border-bottom:1px solid #e3d5b0;vertical-align:top}.rueda{overflow-x:auto}
+footer{padding:34px 0;font-size:1rem}footer a{color:var(--ambar)}[hidden]{display:none!important}
+</style></head><body>
+<a class="salto" href="#pruebas">Ir a las pruebas</a>
+<header><div class="ancho"><div><h1>Revisa tu código con IA, sin perderte</h1><p>Todo lo del video, con calma: las nueve fallas, cómo probarlas, qué significa cada orden y el pedido listo para tu IA.</p><a class="boton" href="#pruebas">Empezar las pruebas</a><a class="boton" href="#pedido">Ir al pedido</a></div><img src="img/portada.jpg" width="1280" height="620" alt="Bit señala el tablero de la biblioteca junto al inspector"></div></header>
+<nav aria-label="Secciones"><div class="ancho"><a href="#pruebas">Pruebas</a><a href="#pedido">Pedido</a><a href="#practica">Práctica</a><a href="#ordenes">Diccionario</a><a href="#dudas">Dudas</a><div class="sis" role="group" aria-label="Tu sistema"><button class="pasta" data-win="1">Windows</button><button class="pasta" data-win="">Mac o Linux</button></div></div></nav>
+<main>
+<section><div class="ancho"><h2>¿Por dónde empiezo?</h2><p>No hace falta hacerlo todo hoy. Elige lo que te sirve ahora.</p><div class="tres">
+<a class="ruta" href="#pruebas"><b>Tengo una página</b>Haz las pruebas en una copia, marca qué falló y llévate el pedido.</a>
+<a class="ruta" href="#practica"><b>Quiero practicar primero</b>Descarga un programa con las nueve fallas y ejecuta cada orden sin riesgo.</a>
+<a class="ruta" href="#ordenes"><b>No entendí una orden</b>Búscala en el diccionario y léela en una frase.</a></div>
+<p class="ojo" style="margin-top:22px"><b>Tres reglas antes de probar.</b> Solo en páginas tuyas o con permiso. Siempre en una copia, no en la que usan tus clientes. Y sin claves ni datos reales adentro: lo que la IA lee, sale de tu computadora.</p></div></section>
+<section id="pruebas" style="padding-top:0"><div class="ancho"><h2>1. Haz las pruebas</h2><p>Abre cada una, pruébala y marca el resultado. Con eso se arma tu pedido. Lo que marcas se queda en esta pestaña: no se envía ni se guarda.</p><p id="cuenta" role="status"></p><div id="lista"></div></div></section>
+<section id="pedido" class="osc"><div class="ancho"><h2>2. Tu pedido, según tus pruebas</h2><p>Son tres pasos, y cada uno tiene su pedido. Están escritos de «vos», como en el video: la IA los entiende igual.</p>
+<div class="dos"><div>
+<label>¿Con qué está hecho tu proyecto?<small>Si no sabes, déjalo vacío.</small><input id="hecho" maxlength="200" placeholder="Por ejemplo: Python con Flask" autocomplete="off"></label>
+<label>¿En qué carpeta está el código?<input id="carpeta" maxlength="200" value="codigo/" autocomplete="off"></label>
+<h3>Qué falló</h3><div id="fallas"></div>
+<p class="ojo">No pegues aquí claves, correos de clientes ni direcciones de tu página. La IA no las necesita.</p></div>
+<div><div role="group" aria-label="Paso" id="pasos" style="display:flex;flex-wrap:wrap;gap:8px"><button class="pasta" data-paso="1">1. Que revise</button><button class="pasta" data-paso="2">2. Que arregle una</button><button class="pasta" data-paso="3">3. Que compruebe</button></div>
+<p id="explica"></p><div id="extra" hidden><label>¿Cuál falla?<select id="cual"></select></label><label id="ldonde">¿En qué archivo y función está?<small>Lo dice el informe del paso 1.</small><input id="donde" maxlength="300" autocomplete="off"></label></div>
+<pre id="texto" class="pedido" tabindex="0" aria-label="Tu pedido"></pre><button class="boton" data-copia="texto">Copiar el pedido</button></div></div>
+<h3 style="margin-top:34px">¿Dónde lo pego?</h3><ol><li>Haz una copia de la carpeta de tu proyecto y quítale las claves reales.</li><li>Instala un programa que pueda leer carpetas. Nosotros usamos OpenCode: se baja de <a href="https://opencode.ai/docs/">su página oficial</a> y también tiene una versión con ventanas.</li><li>Abre la copia en ese programa. En la terminal: entra en la carpeta con <code>cd</code> y escribe <code>opencode</code>.</li><li>Conecta un modelo con <code>/connect</code>. Muchos se pagan por uso: pon un tope de gasto en la cuenta antes de empezar.</li><li>Pega el paso 1 y lee el informe. Después arregla de a una: paso 2, paso 3 y la siguiente.</li></ol></div></section>
+<section id="practica"><div class="ancho"><h2>3. Practica sin riesgo</h2><p>Es un programa de biblioteca hecho con fallas a propósito. Viene dos veces: con las fallas y arreglado, para que compares. Solo abre en tu computadora. Necesitas <a href="https://www.python.org/downloads/">Python</a> 3.10 o más nuevo.</p>
+<h3>Enciéndelo</h3><ol id="prepara"></ol><p>Ahora abre una prueba de arriba y ejecuta sus órdenes. El carné dura una hora: si contesta «Signature expired», entra otra vez.</p>
+<h3>Compara con la copia arreglada</h3><p>En otra ventana de la terminal, dentro de la misma carpeta y con la caja activada.</p><ol id="sana"></ol>
+<h3>Hazlas todas juntas</h3><ol id="todo"></ol><p class="ojo">El programa con fallas es para tu computadora. No lo subas a internet ni cambies 127.0.0.1 por 0.0.0.0.</p></div></section>
+<section id="ordenes" style="padding-top:0"><div class="ancho"><h2>4. Diccionario</h2><label>Busca una orden, un número o una palabra<input id="busca" type="search" placeholder="curl, 403, hash…" autocomplete="off"></label><dl id="dicc"></dl><p id="nada" role="status" hidden>No está aquí. Pregúntanos en los comentarios del video.</p></div></section>
+<section id="dudas" style="padding-top:0"><div class="ancho"><h2>5. Dudas</h2>
+<details><summary>La IA se negó a revisar mi código. ¿Qué hago?</summary><div class="cuerpo"><p>Nos pasó con Gemini 3.5 Flash, dos veces. No intentes engañarla: prueba con otro modelo. Gemini 3.8 Flash aceptó.</p></div></details>
+<details><summary>¿Puedo confiar en lo que encuentra?</summary><div class="cuerpo"><p>Como primera mirada. En nuestras pruebas halló 6 de las 9 fallas, y las mismas 6 al repetir. Las otras tres hay que probarlas a mano: son la 7, la 8 y la 9. Además, el programa es público, así que la IA podría conocerlo de antes.</p></div></details>
+<details><summary>¿Cuánto cuesta?</summary><div class="cuerpo"><p>A nosotros, el 29 de diciembre de 2026 y con Gemini 3.8 Flash: 19 centavos de dólar la revisión y 2 centavos un arreglo. Una revisión que no terminó costó 59 centavos. Por eso conviene poner un tope.</p></div></details>
+<details><summary>¿Por qué arreglar de a una?</summary><div class="cuerpo"><p>Porque si algo se rompe, sabes qué fue. Guarda una copia antes de cada arreglo y mira las líneas que cambiaron con <code>git diff</code>.</p></div></details>
+<details><summary>Mi proyecto no está en Python</summary><div class="cuerpo"><p>Las fallas son las mismas en cualquier lenguaje. Cada prueba trae una nota para otros lenguajes, y el pedido usa el que escribas en la casilla.</p></div></details>
+<details><summary>¿Qué probaron y qué no?</summary><div class="cuerpo"><p>Probamos los once ataques en las dos copias, y cada orden de curl en PowerShell y en Bash. Con Gemini probamos el pedido de revisar y el de arreglar la inyección SQL, tal como salen en el video. Lo que el armador agrega según tus pruebas, y el pedido para comprobar, no los medimos con una IA. Los nueve arreglos de la práctica los escribimos aparte.</p></div></details>
+<p class="ojo"><b>Esto baja el riesgo, no lo borra.</b> Hay más fallas que estas nueve. Si tu página guarda datos de otras personas, pide que alguien que sepa la revise.</p></div></section>
+</main>
+<footer><div class="ancho"><p>Del canal <a href="https://www.youtube.com/@bitabitseguro">Bit a Bit Seguro</a>. El código y la práctica están en <a href="https://github.com/Bitabitseguro/revisa-tu-codigo">GitHub</a>. La práctica es una versión modificada de <a href="https://github.com/erev0s/VAmPI">VAmPI</a>, de erev0s, con licencia MIT.</p><p>Para seguir leyendo: <a href="https://owasp.org/www-community/attacks/SQL_Injection">inyección SQL</a>, <a href="https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html">entrada y claves</a> y <a href="https://owasp.org/www-community/attacks/Regular_expression_Denial_of_Service_-_ReDoS">fórmulas que se traban</a>, de OWASP, en inglés.</p><p>No es un proyecto oficial de Google ni de OpenCode. Hecho con ayuda de Claude, de Anthropic.</p></div></footer>
+<script type="module">
+import { PRUEBAS, PREPARA, SANA, TODO, DICCIONARIO, orden } from "./datos.js"; import { revisar, arreglar, comprobar, fallaron } from "./pedido.js";
+const $ = i => document.getElementById(i), d = { estado: {}, notas: {}, hecho: "", carpeta: "codigo/", donde: "" };
+let win = !/Mac|Linux|Android|iPhone|iPad/.test(navigator.userAgent), paso = 1;
+const el = (t, p = {}, ...h) => { const x = Object.assign(document.createElement(t), p); x.append(...h); return x; };
+const copiar = async (b, p) => { const t = b.textContent; try { await navigator.clipboard.writeText(p.textContent); b.textContent = "¡Copiado!"; } catch { getSelection().selectAllChildren(p); b.textContent = "Quedó seleccionado: cópialo"; } setTimeout(() => { b.textContent = t; }, 2200); };
+const piezas = p => el("dl", {}, ...p.flatMap(([a, b]) => [el("dt", {}, el("code", { textContent: a })), el("dd", { textContent: b })]));
+const linea = o => { const p = el("pre"); const pon = () => { p.textContent = win ? o.w ?? orden(o.t, true) : orden(o.t, false); }; pon(); addEventListener("sistema", pon); const b = el("button", { className: "boton chico", type: "button", textContent: "Copiar" }); b.onclick = () => copiar(b, p); return [p, b]; };
+const res = (c, q, t) => t ? el("p", { className: "res" }, el("b", { className: c, textContent: q }), " " + t) : "";
+for (const p of PRUEBAS) {
+  const eti = el("span", { className: "eti" }), g = el("div", { className: "estado", role: "group", ariaLabel: "Resultado de: " + p.titulo }, el("span", { textContent: "¿Cómo te fue?" })), nota = el("label", { hidden: true }, "¿Qué viste?", el("small", { textContent: "Una frase, sin claves ni datos reales." }));
+  const caja = el("textarea", { maxLength: 400 }); caja.oninput = () => { d.notas[p.id] = caja.value; pinta(); }; nota.append(caja);
+  for (const [k, t] of [["fallo", "Falló"], ["paso", "Pasó"], ["no", "No la probé"]]) { const b = el("button", { className: "pasta", type: "button", textContent: t }); b.setAttribute("aria-pressed", k === "no"); b.onclick = () => { d.estado[p.id] = k; for (const x of g.querySelectorAll("button")) x.setAttribute("aria-pressed", x === b); eti.className = "eti " + k; eti.textContent = k === "no" ? "" : t; nota.hidden = k !== "fallo"; pinta(); }; g.append(b); }
+  $("lista").append(el("details", { id: "p-" + p.id }, el("summary", {}, el("span", { className: "num", textContent: p.n }), p.titulo, eti), el("div", { className: "cuerpo" },
+    el("p", { textContent: p.que }), el("p", {}, el("b", { textContent: p.vio ? "La IA la encontró." : "A la IA se le pasó: pruébala a mano." }), ` En el video, minuto ${p.minuto}.`),
+    el("h4", { textContent: "Pruébala en tu página" }), el("ol", {}, ...p.mia.map(t => el("li", { textContent: t }))), g, nota,
+    el("h4", { textContent: "Las órdenes, pieza por pieza" }), el("p", {}, "Las que empiezan con curl son para la ", el("a", { href: "#practica", textContent: "práctica" }), ". Las de git se usan dentro de tu proyecto."),
+    ...p.ordenes.flatMap(o => [...linea(o), o.sana ? res("r", "Con la falla:", o.falla) : res("v", "Qué verás:", o.falla), res("v", "Arreglado:", o.sana), piezas(o.p)]),
+    el("h4", { textContent: "La línea con la falla" }), el("pre", { className: "mala", textContent: p.mala }), el("h4", { textContent: "La línea arreglada" }), el("pre", { className: "buena", textContent: p.buena }), piezas(p.lee), el("p", {}, el("b", { textContent: "Para tener en cuenta: " }), p.otros),
+    el("p", {}, el("a", { className: "boton", href: "#pedido", textContent: "Ver mi pedido" })))));
+}
+for (const [id, L] of [["prepara", PREPARA], ["sana", SANA], ["todo", TODO]]) for (const o of L) $(id).append(el("li", {}, el("b", { textContent: o.h }), ...linea(o), piezas(o.p), o.nota ? el("p", { textContent: o.nota }) : ""));
+const EXP = { 1: "Primero solo mira y escribe un informe. No cambia nada.", 2: "Una falla por vez. Copia, pega y mira qué líneas cambió.", 3: "Que el ataque ya no entre y que lo normal siga funcionando. Repite también tu prueba a mano." };
+function pinta() {
+  const f = fallaron(d), v = PRUEBAS.filter(p => (d.estado[p.id] ?? "no") !== "no").length; $("cuenta").textContent = `Llevas ${v} de ${PRUEBAS.length}. Fallaron ${f.length}.`;
+  $("fallas").replaceChildren(f.length ? el("ol", {}, ...f.map(p => el("li", {}, el("a", { href: "#p-" + p.id, textContent: p.titulo })))) : el("p", { textContent: v ? "Ninguna de las que probaste. El pedido le dice a la IA que mire con cuidado las que faltan." : "Todavía no marcaste ninguna prueba. El pedido sirve igual: la IA revisa todo." }));
+  const L = f.length ? f : PRUEBAS, antes = $("cual").value; $("cual").replaceChildren(...L.map(p => el("option", { value: p.id, textContent: p.titulo }))); if (L.some(p => p.id === antes)) $("cual").value = antes;
+  for (const b of $("pasos").children) b.setAttribute("aria-pressed", +b.dataset.paso === paso); $("extra").hidden = paso === 1; $("ldonde").hidden = paso !== 2; $("explica").textContent = EXP[paso];
+  const p = PRUEBAS.find(x => x.id === $("cual").value); $("texto").textContent = paso === 1 ? revisar(d) : paso === 2 ? arreglar(d, p) : comprobar(d, p);
+}
+for (const k of ["hecho", "carpeta", "donde"]) $(k).oninput = () => { d[k] = $(k).value; pinta(); }; $("cual").onchange = () => { $("donde").value = d.donde = ""; pinta(); };
+for (const b of $("pasos").children) b.onclick = () => { paso = +b.dataset.paso; pinta(); }; document.querySelector("[data-copia]").onclick = e => copiar(e.target, $("texto"));
+const sis = document.querySelectorAll("[data-win]"), pone = () => { for (const b of sis) b.setAttribute("aria-pressed", !!b.dataset.win === win); dispatchEvent(new Event("sistema")); }; for (const b of sis) b.onclick = () => { win = !!b.dataset.win; pone(); }; pone();
+const llano = t => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""), busca = () => { const q = llano($("busca").value.trim()), L = DICCIONARIO.filter(x => llano(x.join(" ")).includes(q)); $("dicc").replaceWith(Object.assign(piezas(L), { id: "dicc" })); $("nada").hidden = L.length > 0; }; $("busca").oninput = busca; busca();
+const abre = () => { const x = location.hash && document.getElementById(location.hash.slice(1)); if (x?.tagName === "DETAILS") { x.open = true; x.scrollIntoView(); } }; addEventListener("hashchange", abre); pinta(); abre();
+</script></body></html>
