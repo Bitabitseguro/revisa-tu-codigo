@@ -62,4 +62,4 @@ MIT. La carpeta `practica` es una versión modificada de [VAmPI](https://github.
 
 No es un proyecto oficial de Google ni de OpenCode. Hecho con ayuda de Claude, de Anthropic.
 
-Canal: [Bit a Bit Seguro](https://www.youtube.com/@bitabitseguro)
+Video: [No le pidas a Gemini «revisa mi código»: pídeselo así](https://youtu.be/36hGLAWRv8E) · Canal: [Bit a Bit Seguro](https://www.youtube.com/@bitabitseguro)
